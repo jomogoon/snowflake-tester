@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "status": "DRAFT",
+  "id": "cancelled_trade_is_excluded",
+  "mode": "fixture",
+  "object": {
+    "id": "position_as_of",
+    "type": "table_function",
+    "ddl": "../../ddl/position_as_of.sql",
+    "output": {
+      "grain": [
+        "ACCOUNT_ID",
+        "INSTRUMENT_ID",
+        "AS_OF_DATE"
+      ],
+      "columns": [
+        {
+          "name": "ACCOUNT_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "INSTRUMENT_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AS_OF_DATE",
+          "type": "DATE"
+        },
+        {
+          "name": "QUANTITY",
+          "type": "NUMBER(20,6)"
+        }
+      ]
+    }
+  },
+  "invoke": {
+    "arguments": {
+      "P_AS_OF_DATE": {
+        "type": "DATE",
+        "value": "2026-06-30"
+      }
+    }
+  },
+  "context": {
+    "timezone": "UTC"
+  },
+  "inputs": {
+    "trades": {
+      "contract": "../../contracts/trades.json",
+      "file": "input/trades.csv"
+    }
+  },
+  "expect": {
+    "type": "exact_multiset",
+    "file": "expected/result.csv",
+    "columns": [
+      "ACCOUNT_ID",
+      "INSTRUMENT_ID",
+      "AS_OF_DATE",
+      "QUANTITY"
+    ],
+    "row_order": "unordered",
+    "duplicate_semantics": "preserve_multiplicity",
+    "tolerances": {
+      "QUANTITY": "0.000000"
+    }
+  },
+  "governance": {
+    "requirement_id": "SAMPLE-ONLY",
+    "business_owner": "TODO",
+    "severity": "ADVISORY"
+  },
+  "snowflake_validation": {
+    "status": "NOT_RUN",
+    "reason": "Company connection, rendering, and UAT execution settings are TODO."
+  }
+}
